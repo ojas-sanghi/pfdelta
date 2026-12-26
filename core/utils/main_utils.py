@@ -14,7 +14,7 @@ from core.utils.registry import registry
 def load_registry():
     r"""This method loads every method in the code base. The main objective is
     to allow the registry to register all necessary items. It will load
-    everything starting from the working directory.
+    everything in the core package.
 
     It was inspired by
     https://github.com/facebookresearch/mmf/blob/master/mmf/utils/env.py#L89.
@@ -26,10 +26,10 @@ def load_registry():
         return None
 
     # We load all modules starting at root
-    root = "core"
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     exception_files = []
     exception_folders = ["non_ML_models"]
-    python_files = glob.glob(f"{root}/**/*.py", recursive=True)
+    python_files = glob.glob("**/*.py", root_dir=root, recursive=True)
     for file in python_files:
         file_name = os.path.split(file)[1]
         if file_name in exception_files:
@@ -40,7 +40,7 @@ def load_registry():
                 bad_file = True
         if bad_file:
             continue
-        module = file[:-3].replace("\\", ".").replace("/", ".")
+        module = "core." + file[:-3].replace("\\", ".").replace("/", ".")
         import_module(module)
     registry.loaded = True
 
@@ -103,7 +103,7 @@ def load_config(args, override_args=[]):
     config_location = config_location.replace("\\", "/")
     if config_location[-5:] != ".yaml":
         config_location += ".yaml"
-    config_location = "core/configs/" + config_location
+    config_location = registry.configs_dir + "/" + config_location
 
     # Load config file
     assert os.path.exists(config_location), (
@@ -611,7 +611,7 @@ def create_job_folder(config, job_config_name):
     if batch_name is None:
         batch_name = job_config_name
     # Verify job folder does not exists and create it
-    submissions_location = os.path.join("core", "configs")
+    submissions_location = registry.configs_dir
     batch_folder = os.path.join(submissions_location, batch_name)
     assert_message = (
         "It seems like this batch of jobs has already been "
@@ -626,7 +626,7 @@ def create_job_folder(config, job_config_name):
 
 
 def load_other_configs(override_config, other_config):
-    configs_location = os.path.join("core", "configs")
+    configs_location = registry.configs_dir
     other_config_location = os.path.join(configs_location, other_config + ".yaml")
     with open(other_config_location, "r") as f:
         other_config = yaml.safe_load(f)

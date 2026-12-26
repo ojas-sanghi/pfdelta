@@ -985,7 +985,7 @@ class BaseTrainer:
         original_config = self.config["functional"]["config"]
         if original_config[-5:] != ".yaml":
             original_config += ".yaml"
-        original_config_path = os.path.join("core", "configs", original_config)
+        original_config_path = os.path.join(registry.configs_dir, original_config)
 
         with open(original_config_path, "w") as f:
             yaml.dump(self.config, f, indent=2)

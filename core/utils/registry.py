@@ -22,6 +22,7 @@ class Registry:
         "loss_name_mapping": {},
     }
     loaded = False
+    configs_dir = "core/configs"  # projects that install PFDelta can set their own
 
     @classmethod
     def register_dataset(cls, name):
