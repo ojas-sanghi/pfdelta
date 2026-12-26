@@ -6,6 +6,7 @@ import torch
 
 from core.utils.registry import registry
 from core.datasets.data_stats import pfnet_pfdata_stats
+from core.datasets.data_stats import canos_pfdelta_stats
 from core.datasets.pfdelta_dataset import PFDeltaDataset
 from core.datasets.dataset_utils import (
     canos_pf_data_mean0_var1,
@@ -260,7 +261,7 @@ class PFDeltaCANOS(PFDeltaDataset):
         Build a CANOS-compatible `HeteroData` object.
 
         This method constructs the base heterogeneous graph via
-        \PFDeltaDataset.build_heterodata`, then prunes it to
+        `PFDeltaDataset.build_heterodata`, then prunes it to
         retain only the node and edge types used by CANOS 
         (bus, PV, PQ, slack).
 
