@@ -20,6 +20,7 @@ class Registry:
         "model_name_mapping": {},
         "trainer_name_mapping": {},
         "loss_name_mapping": {},
+        "transform_name_mapping": {},
     }
     loaded = False
     configs_dir = "core/configs"  # projects that install PFDelta can set their own
@@ -108,6 +109,20 @@ class Registry:
 
         def wrap(func):
             cls.mapping["loss_name_mapping"][name] = func
+            return func
+
+        return wrap
+
+    @classmethod
+    def register_transform(cls, name):
+        r"""Register a function that builds a dataset transform with key 'name'
+
+        Args:
+            name: Key with which the transform will be registered.
+        """
+
+        def wrap(func):
+            cls.mapping["transform_name_mapping"][name] = func
             return func
 
         return wrap

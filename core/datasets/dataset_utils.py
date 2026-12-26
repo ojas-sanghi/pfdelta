@@ -2,6 +2,7 @@ import numpy as np
 import os
 import json
 
+from core.utils.registry import registry
 
 FEASIBILITY_CONFIG = {
     "feasible": {
@@ -40,6 +41,40 @@ TASK_CONFIG = {
 def mean0_var1(x, mean, std):
     x = (x - mean) / std
     return x
+
+
+# apply a sequence of dataset transforms
+class ComposeTransforms:
+    def __init__(self, transforms):
+        self.transforms = [
+            transform for transform in transforms if transform is not None
+        ]
+
+    def __call__(self, data):
+        for transform in self.transforms:
+            data = transform(data)
+        return data
+
+# resolve yaml transform specifications into a callable
+# accepts a name, or a {name: ..., **kwargs} dict, or a list of those. a name maps to a factory
+def resolve_dataset_transform(transform, factories):
+    if transform is None or callable(transform):
+        return transform
+
+    if isinstance(transform, list):
+        transforms_list = [
+            resolve_dataset_transform(t, factories) for t in transform
+        ]
+        return ComposeTransforms(transforms_list)
+
+    if isinstance(transform, str):
+        transform = {"name": transform}
+            
+    kwargs = dict(transform)
+    name = kwargs.pop("name")
+    factories = {**registry.mapping["transform_name_mapping"], **factories}
+    factory_from_name = factories[name]
+    return factory_from_name(**kwargs)
 
 
 def create_train_test_mapping_json(

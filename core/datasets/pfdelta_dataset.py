@@ -8,6 +8,7 @@ from typing import Any, Dict
 
 import torch
 from torch_geometric.data import HeteroData, InMemoryDataset, download_url, extract_tar
+from core.datasets.dataset_utils import resolve_dataset_transform
 from core.utils.registry import registry
 
 
@@ -95,6 +96,8 @@ class PFDeltaDataset(InMemoryDataset):
         self.perturbation = perturbation
         self.feasibility_type = feasibility_type
         self.n_samples = n_samples
+
+        transform = resolve_dataset_transform(transform, {})
 
         if task in [3.2, 3.3]:
             self._custom_processed_dir = os.path.join(

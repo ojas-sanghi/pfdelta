@@ -12,6 +12,7 @@ from core.datasets.dataset_utils import (
     canos_pf_data_mean0_var1,
     canos_pf_slack_mean0_var1,
     pfnet_data_mean0_var1,
+    resolve_dataset_transform,
 )
 
 
@@ -233,15 +234,18 @@ class PFDeltaCANOS(PFDeltaDataset):
         pre_filter=None,
         force_reload=False,
     ):
-        if pre_transform is not None:
-            if pre_transform == "canos_pf_data_mean0_var1":
-                stats = canos_pfdelta_stats[case_name]
-                pre_transform = partial(canos_pf_data_mean0_var1, stats)
-
-        if transform is not None:
-            if transform == "canos_pf_slack_mean0_var1":
-                stats = canos_pfdelta_stats[case_name]
-                transform = partial(canos_pf_slack_mean0_var1, stats)
+        pre_transform = resolve_dataset_transform(
+            pre_transform,
+            {
+                "canos_pf_data_mean0_var1": lambda: partial(canos_pf_data_mean0_var1, canos_pfdelta_stats[case_name])
+            },
+        )
+        transform = resolve_dataset_transform(
+            transform,
+            {
+                "canos_pf_slack_mean0_var1": lambda: partial(canos_pf_slack_mean0_var1, canos_pfdelta_stats[case_name])
+            },
+        )
 
         super().__init__(
             root_dir=root_dir,
@@ -365,19 +369,28 @@ class PFDeltaPFNet(PFDeltaDataset):
         normalized_case_name=None,
     ):
         self.normalized_case_name = normalized_case_name
+        
+        if self.normalized_case_name is None:
+            self.normalized_case_name = case_name
 
-        if pre_transform:
-            if pre_transform == "pfnet_data_mean0_var1":
-                stats = pfnet_pfdata_stats[case_name]
-                pre_transform = partial(pfnet_data_mean0_var1, stats)
+        transform_case_name = (
+            self.normalized_case_name if task in [3.1, 3.2, 3.3] else case_name
+        )
+        
+        pre_transform = resolve_dataset_transform(
+            pre_transform,
+            {
+                "pfnet_data_mean0_var1": lambda: partial(pfnet_data_mean0_var1, pfnet_pfdata_stats[case_name])
+            },
+        )
 
-        if transform is not None:
-            if transform == "pfnet_data_mean0_var1":
-                if task in [3.1, 3.2, 3.3]:
-                    stats = pfnet_pfdata_stats[self.normalized_case_name]
-                else:
-                    stats = pfnet_pfdata_stats[case_name]
-                transform = partial(pfnet_data_mean0_var1, stats)
+        transform = resolve_dataset_transform(
+            transform,
+            {
+                "pfnet_data_mean0_var1": lambda: partial(pfnet_data_mean0_var1, pfnet_pfdata_stats[transform_case_name])
+            },
+        )
+
 
         super().__init__(
             root_dir=root_dir,
