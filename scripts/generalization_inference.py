@@ -92,7 +92,11 @@ def evaluate_run(run_path, is_task34):
                 test_spec["task"] = 1.3
                 test_spec["split"] = f"separate_{case}_test_feasible_{grid_type}"
                 eval_specs.append((test_spec, case, grid_type))
-    config["dataset"]["datasets"] = [train_spec] + [spec for spec, _, _ in eval_specs]
+    # Inference never reads the training set. PFNet-format models do not need it
+    # to be built, so load a test set in its place and skip the large train.pt
+    # (CANOS builds its model from the training set, so it keeps it).
+    first_spec = train_spec if train_spec["name"] != "pfdeltaPFNet" else eval_specs[0][0]
+    config["dataset"]["datasets"] = [first_spec] + [spec for spec, _, _ in eval_specs]
     config["optim"]["train_params"]["batch_size"] = 100
     config["optim"]["val_params"]["batch_size"] = 100
     trainer = load_trainer(config)
