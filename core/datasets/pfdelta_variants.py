@@ -377,9 +377,9 @@ class PFDeltaPFNet(PFDeltaDataset):
         if self.normalized_case_name is None:
             self.normalized_case_name = case_name
 
-        transform_case_name = (
-            self.normalized_case_name if task in [3.1, 3.2, 3.3] else case_name
-        )
+        # Normalize with the training set's stats whenever they are named
+        # explicitly, for any task (normalized_case_name defaults to case_name).
+        transform_case_name = self.normalized_case_name
         
         pre_transform = resolve_dataset_transform(
             pre_transform,

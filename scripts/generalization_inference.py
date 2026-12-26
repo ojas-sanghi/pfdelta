@@ -90,6 +90,10 @@ def evaluate_run(run_path, is_task34):
                 test_spec = copy.deepcopy(spec)
                 test_spec["case_name"] = case
                 test_spec["task"] = 1.3
+                # Normalize every test set with the stats the model was trained with
+                # (only PFNet-format datasets are normalized; CANOS takes no such arg).
+                if spec["name"] == "pfdeltaPFNet":
+                    test_spec["normalized_case_name"] = train_spec["case_name"]
                 test_spec["split"] = f"separate_{case}_test_feasible_{grid_type}"
                 eval_specs.append((test_spec, case, grid_type))
     config["dataset"]["datasets"] = [train_spec] + [spec for spec, _, _ in eval_specs]
