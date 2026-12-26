@@ -11,14 +11,14 @@ batch_name: gen_mse_apr0826_canos_task31
 dataset:
   datasets:
   - add_bus_type: true
-    case_name: _connected_list(casename -- case30, case57, case118 | case30, case57, case118)
+    case_name: _connected_list(casename -- case14, case30, case57, case118, case500 | case14, case30, case57, case118, case500)
     model: CANOS
     name: pfdeltaCANOS
     root_dir: data/pfdelta_data
     split: train
     task: 1.3
   - add_bus_type: true
-    case_name: _connected_list(casename -- case30, case57, case118 | case30, case57, case118)
+    case_name: _connected_list(casename -- case14, case30, case57, case118, case500 | case14, case30, case57, case118, case500)
     model: CANOS
     name: pfdeltaCANOS
     root_dir: data/pfdelta_data
@@ -64,7 +64,7 @@ functional:
   checkpoint: True
   is_debug: false
   run_location: gen_apr0826/mse/task31/canos
-  run_name: _connected_list(casename -- case30/seed=%seed_case=case30_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case57/seed=%seed_case=case57_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case118/seed=%seed_case=case118_lr=%lr_hidden=%hidden_dim_steps=%k_steps | case30/seed=%seed_case=case30_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case57/seed=%seed_case=case57_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case118/seed=%seed_case=case118_lr=%lr_hidden=%hidden_dim_steps=%k_steps)
+  run_name: _connected_list(casename -- case14/seed=%seed_case=case14_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case30/seed=%seed_case=case30_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case57/seed=%seed_case=case57_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case118/seed=%seed_case=case118_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case500/seed=%seed_case=case500_lr=%lr_hidden=%hidden_dim_steps=%k_steps | case14/seed=%seed_case=case14_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case30/seed=%seed_case=case30_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case57/seed=%seed_case=case57_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case118/seed=%seed_case=case118_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case500/seed=%seed_case=case500_lr=%lr_hidden=%hidden_dim_steps=%k_steps)
   seed: _manual_list(42, 43, 44)
   trainer_name: gnn_trainer
 model:

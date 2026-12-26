@@ -11,7 +11,7 @@ batch_name: gen_mse_apr0826_powerflownet_task34
 dataset:
   datasets:
   - add_bus_type: false
-    case_name: _connected_list(casename -- case30_57_118 | case30_57_118)
+    case_name: _connected_list(casename -- case30_57_118, case14_30_118, case30_57_500, case57_118_500 | case30_57_118, case14_30_118, case30_57_500, case57_118_500)
     model: PFNet
     name: pfdeltaPFNet
     root_dir: data/pfdelta_data
@@ -20,7 +20,7 @@ dataset:
     transform: pfnet_data_mean0_var1
 
   - add_bus_type: false
-    case_name: _connected_list(casename -- case30_57_118 | case30_57_118)
+    case_name: _connected_list(casename -- case30_57_118, case14_30_118, case30_57_500, case57_118_500 | case30_57_118, case14_30_118, case30_57_500, case57_118_500)
     model: PFNet
     name: pfdeltaPFNet
     root_dir: data/pfdelta_data
@@ -31,7 +31,7 @@ dataset:
 
   - add_bus_type: false
     case_name: case30
-    normalized_case_name: case30_57_118
+    normalized_case_name: _connected_list(casename -- case30_57_118, case14_30_118, case30_57_500, case57_118_500 | case30_57_118, case14_30_118, case30_57_500, case57_118_500)
     model: PFNet
     name: pfdeltaPFNet
     root_dir: data/pfdelta_data
@@ -41,7 +41,7 @@ dataset:
 
   - add_bus_type: false
     case_name: case57
-    normalized_case_name: case30_57_118
+    normalized_case_name: _connected_list(casename -- case30_57_118, case14_30_118, case30_57_500, case57_118_500 | case30_57_118, case14_30_118, case30_57_500, case57_118_500)
     model: PFNet
     name: pfdeltaPFNet
     root_dir: data/pfdelta_data
@@ -51,7 +51,7 @@ dataset:
 
   - add_bus_type: false
     case_name: case118
-    normalized_case_name: case30_57_118
+    normalized_case_name: _connected_list(casename -- case30_57_118, case14_30_118, case30_57_500, case57_118_500 | case30_57_118, case14_30_118, case30_57_500, case57_118_500)
     model: PFNet
     name: pfdeltaPFNet
     root_dir: data/pfdelta_data
@@ -61,7 +61,7 @@ dataset:
 
   - add_bus_type: false
     case_name: case500
-    normalized_case_name: case30_57_118
+    normalized_case_name: _connected_list(casename -- case30_57_118, case14_30_118, case30_57_500, case57_118_500 | case30_57_118, case14_30_118, case30_57_500, case57_118_500)
     model: PFNet
     name: pfdeltaPFNet
     root_dir: data/pfdelta_data
@@ -75,7 +75,7 @@ functional:
   checkpoint: True
   is_debug: false
   run_location: gen_apr0826/mse/task34/powerflownet
-  run_name: case30_57_118/seed=%seed_case=%normalized_case_name_lr=%lr
+  run_name: \%normalized_case_name/seed=%seed_case=%normalized_case_name_lr=%lr
   seed: _manual_list(42, 43, 44)
   trainer_name: gnn_trainer
 model:

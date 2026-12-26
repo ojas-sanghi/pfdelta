@@ -11,14 +11,14 @@ batch_name: gen_mse_apr0826_canos_task34
 dataset:
   datasets:
   - add_bus_type: true
-    case_name: _connected_list(casename -- case30_57_118 | case30_57_118)
+    case_name: _connected_list(casename -- case30_57_118, case14_30_118, case30_57_500, case57_118_500 | case30_57_118, case14_30_118, case30_57_500, case57_118_500)
     model: CANOS
     name: pfdeltaCANOS
     root_dir: data/pfdelta_data
     split: train
     task: 3.4
   - add_bus_type: true
-    case_name: _connected_list(casename -- case30_57_118 | case30_57_118)
+    case_name: _connected_list(casename -- case30_57_118, case14_30_118, case30_57_500, case57_118_500 | case30_57_118, case14_30_118, case30_57_500, case57_118_500)
     model: CANOS
     name: pfdeltaCANOS
     root_dir: data/pfdelta_data
@@ -65,7 +65,7 @@ functional:
   checkpoint: True
   is_debug: false
   run_location: gen_apr0826/mse/task34/canos
-  run_name: _connected_list(casename -- case30_57_118/seed=%seed_case=case30_57_118_lr=%lr_hidden=%hidden_dim_steps=%k_steps | case30_57_118/seed=%seed_case=case30_57_118_lr=%lr_hidden=%hidden_dim_steps=%k_steps)
+  run_name: _connected_list(casename -- case30_57_118/seed=%seed_case=case30_57_118_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case14_30_118/seed=%seed_case=case14_30_118_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case30_57_500/seed=%seed_case=case30_57_500_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case57_118_500/seed=%seed_case=case57_118_500_lr=%lr_hidden=%hidden_dim_steps=%k_steps | case30_57_118/seed=%seed_case=case30_57_118_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case14_30_118/seed=%seed_case=case14_30_118_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case30_57_500/seed=%seed_case=case30_57_500_lr=%lr_hidden=%hidden_dim_steps=%k_steps, case57_118_500/seed=%seed_case=case57_118_500_lr=%lr_hidden=%hidden_dim_steps=%k_steps)
   seed: _manual_list(42, 43, 44)
   trainer_name: gnn_trainer
 model:
